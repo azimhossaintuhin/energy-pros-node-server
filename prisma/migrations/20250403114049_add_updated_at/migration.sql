@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE "PasswordReset" ADD COLUMN     "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ADD COLUMN     "verfiedAt" TIMESTAMP(3);

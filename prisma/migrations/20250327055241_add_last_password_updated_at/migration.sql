@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "Consultant" ADD COLUMN     "lastPasswordUpdatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP;
