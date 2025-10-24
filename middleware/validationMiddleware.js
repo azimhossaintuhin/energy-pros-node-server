@@ -82,9 +82,25 @@ const handleValidationErrors = (req, res, next) => {
   next()
 }
 */
+
+// middleware/validationMiddleware.js
+const validateFileUpload = (req, res, next) => {
+  if (!req.file) {
+    return res.status(400).json({ message: 'Please upload an Excel file' });
+  }
+
+  if (!req.body.companyName) {
+    return res.status(400).json({ message: 'Company name is required' });
+  }
+
+  next();
+};
+
+
 module.exports = {
   validateRegister,
   validateLogin,
+  validateFileUpload
   //handleValidationErrors
 
 }

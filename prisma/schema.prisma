@@ -41,15 +41,54 @@ model PasswordReset {
 }
 
 
-// prisma/schema.prisma
-model EmailAttachment {
-  id          Int      @id @default(autoincrement())
-  fileName    String
-  fileSize    Int
-  contentType String
-  emailSubject String?
-  emailFrom   String?
-  filePath    String   // Local storage path
-  downloadDate DateTime @default(now())
-  processed   Boolean  @default(false)
+model File {
+  id           Int      @id @default(autoincrement())
+  file_name    String
+  original_name String
+  supplier_name String
+  mime_type    String
+  size         Int
+  path         String
+  uploaded_at  DateTime @default(now())
+  Engie         Engie[]
+  DirectEnergy  DirectEnergy[]
+}
+
+
+model Engie {
+  id                Int      @id @default(autoincrement())
+  fileId            Int
+  state             String
+  utility           String
+  startMonth        String
+  billCopy          String
+  notes             String
+  term              Int
+  price             Decimal   @db.Decimal(65, 5)
+  annualVolume      String
+  annualVolume_low  Int
+  annualVolume_high Int
+  supplier_name     String 
+  File              File     @relation(fields: [fileId], references: [id])
+}
+
+
+model DirectEnergy {
+  id                Int      @id @default(autoincrement())
+  fileId            Int
+  state             String
+  utility           String
+  rateClass         String   // Rate class/tariff information
+  startMonth        String   // When service can begin
+  term              Int      // Contract term in months
+  price             Decimal  @db.Decimal(65, 5) // Price per kWh
+  annualVolume      String   // Volume range as string
+  annualVolume_low  Int      // Minimum usage
+  annualVolume_high Int      // Maximum usage
+  supplier_name     String   @default("Direct Energy")
+  productType       String?  // Fixed, Variable, etc.
+  billingMethod          String   // Bill copy description/rate schedule
+  whichZone              String  // Additional notes or terms
+  File              File     @relation(fields: [fileId], references: [id])
+
 }

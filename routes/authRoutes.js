@@ -5,7 +5,6 @@ const authMiddleware = require('../middleware/authMiddleware')
 const {validateRegister,validateLogin} = require('../middleware/validationMiddleware');
 
 
-
 router.post('/register',validateRegister, register);
 router.post('/login',validateLogin, login);
 
